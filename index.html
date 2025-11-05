@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los del Pueblo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Los del Pueblo</h1>
+        <nav>
+            <a href="#feed">Inicio</a>
+            <a href="#profile">Perfil</a>
+            <a href="#post">Publicar</a>
+        </nav>
+        <div class="search-container">
+            <input type="search" id="search-input" placeholder="Buscar por usuario o #tag">
+        </div>
+        <div class="user-switcher-container">
+            <label for="user-switcher">Usuario:</label>
+            <select id="user-switcher">
+                <!-- User options will be dynamically inserted here -->
+            </select>
+        </div>
+    </header>
+
+    <main id="app-root">
+        <!-- Featured section -->
+        <section id="featured">
+            <h2>Destacados</h2>
+            <div id="featured-container">
+                <!-- Featured posts will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Feed section -->
+        <section id="feed">
+            <h2>Momentos del Pueblo</h2>
+            <div id="feed-container">
+                <!-- Posts will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Profile section (initially hidden) -->
+        <section id="profile" class="hidden">
+            <div class="profile-header">
+                <img src="assets/default-avatar.png" alt="Avatar" class="profile-avatar">
+                <div class="profile-info">
+                    <h2 id="profile-username"></h2>
+                    <p id="profile-bio"></p>
+                    <div class="profile-stats">
+                        <span><strong>123</strong> posts</span>
+                        <span><strong>456</strong> followers</span>
+                        <span><strong>789</strong> following</span>
+                    </div>
+                </div>
+            </div>
+            <div id="profile-posts-container" class="profile-posts">
+                <!-- User's posts will be inserted here -->
+            </div>
+        </section>
+
+        <!-- Post creation modal (initially hidden) -->
+        <div id="post-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h2>Crear Publicación</h2>
+                <form id="create-post-form">
+                    <select id="post-type">
+                        <option value="text">Momento</option>
+                        <option value="image">Foto</option>
+                        <option value="drawing">Dibujo</option>
+                        <option value="video">Video</option>
+                    </select>
+                    <textarea id="post-caption" placeholder="¿Qué está pasando en el pueblo?" required></textarea>
+                    <input type="text" id="post-media-url" placeholder="URL de la imagen/video (ej. https://...)">
+                    <button type="submit">Publicar</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Post template -->
+    <template id="post-template">
+        <article class="post">
+            <div class="post-header">
+                <img src="assets/default-avatar.png" alt="Avatar" class="post-avatar">
+                <a href="#" class="post-username"></a>
+            </div>
+            <div class="post-content">
+                <p class="post-caption"></p>
+                <img src="" alt="Post image" class="post-image hidden">
+                <div class="post-video hidden">
+                    <iframe src="" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="post-actions">
+                <button class="like-button">❤️</button>
+                <span class="likes-count">0</span>
+                <button class="comment-button">💬</button>
+                <span class="comments-count">0</span>
+            </div>
+            <div class="post-comments">
+                <!-- Comments will be dynamically inserted here -->
+            </div>
+        </article>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
